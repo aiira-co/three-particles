@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { WebGPURenderer } from 'three/webgpu';
 import { GPUParticleSystem } from '../core/GPUParticleSystem.js';
 import { GPUParticleSystemConfig, StyleConfig, ParticleStats } from '../types/index.js';
 import { ParticleProvider } from '../providers/BaseProvider.js';
@@ -155,9 +156,9 @@ export class VFXSystemGroup {
     /**
      * Update all systems
      */
-    update(renderer: THREE.WebGLRenderer, deltaTime: number, camera: THREE.Camera): void {
+    update(renderer: WebGPURenderer, deltaTime: number, camera: THREE.Camera): void {
         for (const system of this._systems.values()) {
-            system.update(renderer as any, deltaTime, camera);
+            system.update(renderer, deltaTime, camera);
         }
     }
 
